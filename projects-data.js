@@ -103,6 +103,33 @@ def bent_dc(
 
 
   {
+    id: 'ge-receiver',
+    title: 'Design of a Ge Photodetector Receiver',
+    type: 'Design Study',
+    cardVisual: 'fdtd',
+    cardBadge: 'Ge-on-Si \u00b7 112 GBd \u00b7 PAM4',
+    preview: 'How little light does a 112 GBd PAM4 receiver need? A lateral Ge-on-Si photodetector, TIA and 6-tap equaliser designed on an open first-principles model — because no open PDK offers a telecom photodetector — with every penalty itemised against a measured reference receiver.',
+    description: [],
+    page: 'ge-receiver.page.js',
+    toolstack: ['Python', 'NumPy', 'Open model'],
+    codeSnippet: `def responsivity(length_um, alpha_eff=0.35, eta=0.90, lam_um=1.31):
+    # alpha_eff: declared assumption, range 0.2-0.6 /um
+    return eta * (lam_um / 1.24) * (1.0 - math.exp(-alpha_eff * length_um))
+
+def bandwidths_GHz(length_um, w_i_um, v_sat=0.65e5, c_par_fF=10.0):
+    f_t = 0.45 * v_sat / (w_i_um * 1e-6) / 1e9          # transit limit
+    c_j = 16 * EPS0 * length_um * 0.40 / w_i_um * 1e3   # lateral junction, fF
+    f_rc = 1.0 / (2 * math.pi * 70 * (c_j + c_par_fF) * 1e-15) / 1e9
+    return f_t, f_rc, 1.0 / math.sqrt(1 / f_t**2 + 1 / f_rc**2)
+
+# L = 10 um: R = 0.92 A/W;  w_i = 0.50 um: f_3dB = 56 GHz (transit-limited)
+# + MMSE FFE penalty model -> -6.73 dBm OMA sensitivity at BER 2.4e-4,
+#   against -5.2 dBm measured: the 1.5 dB gap is itemised, not tuned away.`,
+    imageGallery: [],
+    latex: [],
+  },
+
+  {
     id: 'theater-play',
     title: 'Solvay',
     type: 'Theater Play',
